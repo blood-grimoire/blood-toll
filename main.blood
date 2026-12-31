@@ -465,7 +465,7 @@ pub fn main() -> u8 fails { std.sys.IoError, std.Malformed } {
                 } else {
                     let body = "{\"method\":\"fee\",\"params\":[{}]}"
                     let cfg = http.ClientFetchConfig { allow_http: pol.allow_http, allow_private_ips: pol.allow_private }
-                    provide { http.DnsLookup, http.ClientFetch(cfg) } {
+                    provide { http.DnsLookup, http.ClientFetch(cfg), tls.Unaudited } {
                         let now = std.sys.Clock.wall().ns / 1_000_000_000i64
                         let fetched: (str, bool) = try {
                             let reply = post(node, body)?
